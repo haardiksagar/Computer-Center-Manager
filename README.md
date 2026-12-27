@@ -9,6 +9,9 @@ A desktop-ready student, course, and monthly fee management application built wi
 - **Student Profile & Printing**: Dedicated `/profile?id=...` page showing unique Student ID (`CC-0001`), profile photo, combined multi-course payment history, and print options (**Print Profile**, **Print Payment History**, **Print Full Sheet**).
 - **Zero-Setup Distribution**: Can be packaged with `jpackage` into a standalone Windows app (`ComputerCenterManager.exe`) with bundled Java 21 runtime and embedded H2 database (`./data/computercenter.mv.db`).
 
+## Quick Start (Try It Out with `.exe`)
+No coding or database setup needed—if you have the packaged Windows release (`ComputerCenterManager`), just unzip it and double-click **`ComputerCenterManager.exe`** (or **`ComputerCenter.exe`** in a built workspace). It starts the app with the embedded H2 database and opens `http://localhost:9090` automatically in your browser.
+
 ## Running in Development
 ### Backend (Java 21)
 ```powershell
