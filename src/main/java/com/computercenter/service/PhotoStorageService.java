@@ -1,6 +1,7 @@
 package com.computercenter.service;
 
 import com.computercenter.exception.ApiException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpStatus;
@@ -19,7 +20,13 @@ import java.util.UUID;
 @Service
 public class PhotoStorageService {
 
-    private final Path studentsUploadDir = Paths.get("uploads", "students");
+    private final Path uploadsRoot;
+    private final Path studentsUploadDir;
+
+    public PhotoStorageService(@Value("${app.data-dir:${user.home}/ComputerCenterData}") String dataDir) {
+        this.uploadsRoot = Paths.get(dataDir, "uploads").toAbsolutePath().normalize();
+        this.studentsUploadDir = this.uploadsRoot.resolve("students").normalize();
+    }
 
     public String saveStudentPhoto(Integer studentId, MultipartFile file) {
         if (file == null || file.isEmpty()) {
@@ -50,9 +57,9 @@ public class PhotoStorageService {
     public void deleteLocalPhoto(String photoUrl) {
         if (photoUrl == null || !photoUrl.startsWith("/uploads/")) return;
         try {
-            Path uploadRoot = Paths.get("uploads").toAbsolutePath().normalize();
-            Path target = Paths.get(photoUrl.substring(1)).toAbsolutePath().normalize();
-            if (!target.startsWith(uploadRoot)) return;
+            String rel = photoUrl.substring("/uploads/".length());
+            Path target = uploadsRoot.resolve(rel).toAbsolutePath().normalize();
+            if (!target.startsWith(uploadsRoot)) return;
             Files.deleteIfExists(target);
         } catch (IOException ignored) {
         }
@@ -64,9 +71,8 @@ public class PhotoStorageService {
             return null;
         }
         try {
-            Path root = studentsUploadDir.toAbsolutePath().normalize();
-            Path file = root.resolve(filename).normalize();
-            if (!file.startsWith(root)) {
+            Path file = studentsUploadDir.resolve(filename).normalize();
+            if (!file.startsWith(studentsUploadDir)) {
                 return null;
             }
             Resource resource = new UrlResource(file.toUri());

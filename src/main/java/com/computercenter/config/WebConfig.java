@@ -1,5 +1,6 @@
 package com.computercenter.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -11,10 +12,16 @@ import java.nio.file.Paths;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
+
+    private final Path uploadsRoot;
+
+    public WebConfig(@Value("${app.data-dir:${user.home}/ComputerCenterData}") String dataDir) {
+        this.uploadsRoot = Paths.get(dataDir, "uploads").toAbsolutePath().normalize();
+    }
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        Path uploadDir = Paths.get("uploads").toAbsolutePath().normalize();
-        String location = uploadDir.toUri().toString();
+        String location = uploadsRoot.toUri().toString();
         if (!location.endsWith("/")) {
             location += "/";
         }
