@@ -97,6 +97,7 @@ class FlywayMigrationTest {
                     .findFirst()
                     .orElseThrow();
             assertEquals("", firstOld.get("father_name"));
+            assertEquals("", firstOld.get("mother_name"));
             assertNull(firstOld.get("dob"));
             assertEquals("ENROLLED", firstOld.get("enrollment_status"));
             assertEquals("CC-0001", firstOld.get("student_code"));
@@ -106,6 +107,7 @@ class FlywayMigrationTest {
             Map<String, Object> created = studentService.createStudent(Map.of(
                     "name", "New Student 15",
                     "father_name", "Ramesh Kumar",
+                    "mother_name", "Sunita Devi",
                     "dob", "2005-06-15",
                     "phone", "9999999915",
                     "address", "New Street",
@@ -130,7 +132,7 @@ class FlywayMigrationTest {
                 "--app.data-dir=" + tempDir.toAbsolutePath()
         )) {
             Flyway flyway = ctx.getBean(Flyway.class);
-            assertEquals(2, flyway.info().applied().length);
+            assertEquals(3, flyway.info().applied().length);
 
             StudentService studentService = ctx.getBean(StudentService.class);
             Map<String, Object> res = studentService.listStudents("2026-12", "", "", "", "");
