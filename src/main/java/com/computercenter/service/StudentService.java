@@ -100,6 +100,7 @@ public class StudentService {
             syncCourseExpiration(s);
             String personCode = s.getPersonCode();
             String fatherName = s.getFatherName() == null ? "" : s.getFatherName();
+            String motherName = s.getMotherName() == null ? "" : s.getMotherName();
             String studentEnrollmentStatus = normalizeEnrollmentStatus(s.getEnrollmentStatus());
             boolean isEnrolled = "ENROLLED".equals(studentEnrollmentStatus);
 
@@ -147,6 +148,7 @@ public class StudentService {
             if (!q.isEmpty()) {
                 boolean matches = s.getName().toLowerCase().contains(q)
                         || fatherName.toLowerCase().contains(q)
+                        || motherName.toLowerCase().contains(q)
                         || studentCode.toLowerCase().contains(q)
                         || (personCode != null && personCode.toLowerCase().contains(q))
                         || s.getPhone().toLowerCase().contains(q)
@@ -166,6 +168,7 @@ public class StudentService {
             row.put("person_code", personCode);
             row.put("name", s.getName());
             row.put("father_name", fatherName);
+            row.put("mother_name", motherName);
             row.put("age", s.getAge());
             row.put("dob", s.getDob() != null ? s.getDob().toString() : null);
             row.put("phone", s.getPhone());
@@ -208,6 +211,7 @@ public class StudentService {
         String studentCode = ensureCodes(s);
         syncCourseExpiration(s);
         String fatherName = s.getFatherName() == null ? "" : s.getFatherName();
+        String motherName = s.getMotherName() == null ? "" : s.getMotherName();
         String studentEnrollmentStatus = normalizeEnrollmentStatus(s.getEnrollmentStatus());
 
         List<Student> siblings = studentRepo.findByPersonCodeOrderByIdAsc(s.getPersonCode());
@@ -244,6 +248,7 @@ public class StudentService {
         profile.put("person_code", s.getPersonCode());
         profile.put("name", s.getName());
         profile.put("father_name", fatherName);
+        profile.put("mother_name", motherName);
         profile.put("age", s.getAge());
         profile.put("dob", s.getDob() != null ? s.getDob().toString() : null);
         profile.put("phone", s.getPhone());
@@ -306,6 +311,7 @@ public class StudentService {
     public Map<String, Object> createStudent(Map<String, Object> body) {
         String name = str(body.get("name"));
         String fatherName = str(body.get("father_name"));
+        String motherName = str(body.get("mother_name"));
         String phone = str(body.get("phone"));
         String address = str(body.get("address"));
         List<String> courses = parseCourses(body);
@@ -349,6 +355,7 @@ public class StudentService {
             Student s = new Student();
             s.setName(name);
             s.setFatherName(fatherName);
+            s.setMotherName(motherName);
             s.setAge(age);
             s.setDob(dob);
             s.setPhone(phone);
@@ -396,6 +403,7 @@ public class StudentService {
 
         String name = str(body.get("name"));
         String fatherName = str(body.get("father_name"));
+        String motherName = str(body.get("mother_name"));
         String phone = str(body.get("phone"));
         String address = str(body.get("address"));
         boolean hasCoursesList = body.get("courses") instanceof Collection<?>;
@@ -460,6 +468,7 @@ public class StudentService {
             if (!sib.getId().equals(s.getId())) {
                 sib.setName(name);
                 sib.setFatherName(fatherName);
+                sib.setMotherName(motherName);
                 sib.setAge(age);
                 sib.setDob(dob);
                 sib.setPhone(phone);
@@ -481,6 +490,7 @@ public class StudentService {
                     Student extra = new Student();
                     extra.setName(name);
                     extra.setFatherName(fatherName);
+                    extra.setMotherName(motherName);
                     extra.setAge(age);
                     extra.setDob(dob);
                     extra.setPhone(phone);

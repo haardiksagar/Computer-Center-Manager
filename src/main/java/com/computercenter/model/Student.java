@@ -19,6 +19,9 @@ public class Student {
     @Column(name = "father_name", nullable = false, length = 150)
     private String fatherName = "";
 
+    @Column(name = "mother_name", nullable = false, length = 150)
+    private String motherName = "";
+
     @Column
     private Integer age;
 
@@ -80,6 +83,14 @@ public class Student {
 
     public void setFatherName(String fatherName) {
         this.fatherName = fatherName;
+    }
+
+    public String getMotherName() {
+        return motherName;
+    }
+
+    public void setMotherName(String motherName) {
+        this.motherName = motherName;
     }
 
     public Integer getAge() {
