@@ -23,6 +23,7 @@ export function StudentModal({
 }: StudentModalProps) {
   const [name, setName] = useState("");
   const [fatherName, setFatherName] = useState("");
+  const [motherName, setMotherName] = useState("");
   const [dob, setDob] = useState("");
   const [phone, setPhone] = useState("");
   const [availableCourses, setAvailableCourses] = useState<string[]>([]);
@@ -51,6 +52,7 @@ export function StudentModal({
     if (editingStudent) {
       setName(editingStudent.name);
       setFatherName(editingStudent.father_name || "");
+      setMotherName(editingStudent.mother_name || "");
       setDob(editingStudent.dob || "");
       setPhone(editingStudent.phone);
       const currentCourse = editingStudent.course?.trim();
@@ -70,6 +72,7 @@ export function StudentModal({
     } else {
       setName("");
       setFatherName("");
+      setMotherName("");
       setDob("");
       setPhone("");
       setAvailableCourses(baseCourses);
@@ -131,6 +134,7 @@ export function StudentModal({
         {
           name: name.trim(),
           father_name: fatherName.trim(),
+          mother_name: motherName.trim(),
           dob: dob || null,
           phone: phone.trim(),
           address: address.trim(),
@@ -202,6 +206,17 @@ export function StudentModal({
                 placeholder="e.g. Rajesh Sharma"
                 value={fatherName}
                 onChange={e => setFatherName(e.target.value)}
+              />
+            </label>
+
+            <label className="field">
+              <span>Mother&apos;s Name</span>
+              <input
+                type="text"
+                maxLength={150}
+                placeholder="e.g. Sunita Sharma"
+                value={motherName}
+                onChange={e => setMotherName(e.target.value)}
               />
             </label>
 

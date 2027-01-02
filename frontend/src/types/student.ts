@@ -6,6 +6,7 @@ export interface Student {
   person_code?: string;
   name: string;
   father_name: string;
+  mother_name: string;
   dob: string | null;
   phone: string;
   address: string;
@@ -67,6 +68,7 @@ export interface StudentProfile {
   person_code?: string;
   name: string;
   father_name: string;
+  mother_name: string;
   dob: string | null;
   phone: string;
   address: string;
@@ -83,6 +85,7 @@ export interface StudentProfile {
 export interface StudentPayload {
   name: string;
   father_name: string;
+  mother_name: string;
   dob: string | null;
   phone: string;
   address: string;

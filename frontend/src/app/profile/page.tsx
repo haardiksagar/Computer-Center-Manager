@@ -281,6 +281,10 @@ function ProfileContent() {
                     <strong>{profile.father_name || "Not provided"}</strong>
                   </div>
                   <div className="detail-item">
+                    <span className="detail-label">Mother&apos;s Name</span>
+                    <strong>{profile.mother_name || "Not provided"}</strong>
+                  </div>
+                  <div className="detail-item">
                     <span className="detail-label">Date of Birth (DOB)</span>
                     <strong>{profile.dob || "Not set"}</strong>
                   </div>
