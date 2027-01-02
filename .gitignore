@@ -7,9 +7,9 @@ packaging_input/
 *.log
 
 # Local Database & Uploaded Photos
-data/
-db/
-uploads/
+/data/
+/db/
+/uploads/
 
 # Next.js / Node
 frontend/node_modules/
